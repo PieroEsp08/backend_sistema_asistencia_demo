@@ -8,8 +8,13 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 public interface AsistenciaRepository extends JpaRepository<Asistencia, Integer> {
+
+    // Verifica si el empleado ya tiene un registro hoy (evita duplicados)
+    Optional<Asistencia> findByEmpleadoIdAndFecha(Integer empleadoId, LocalDate fecha);
+
 
     // Cuenta los registros por fecha y estado
     long countByFechaAndEstado(LocalDate fecha, EstadoAsistencia estado);

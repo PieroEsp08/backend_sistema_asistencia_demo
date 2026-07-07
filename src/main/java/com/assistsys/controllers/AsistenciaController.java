@@ -40,4 +40,16 @@ public class AsistenciaController {
         return service.actualizar(id, asistencia);
     }
 
+    @Operation(summary = "Registra el check-in de un empleado (hora actual)")
+    @PostMapping("/checkin/{empleadoId}")
+    public Asistencia checkIn(@PathVariable Integer empleadoId) {
+        return service.checkIn(empleadoId);
+    }
+
+    @Operation(summary = "Registra el check-out de un empleado (hora actual)")
+    @PostMapping("/checkout/{empleadoId}")
+    public Asistencia checkOut(@PathVariable Integer empleadoId) {
+        return service.checkOut(empleadoId);
+    }
+
 }

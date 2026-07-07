@@ -14,4 +14,8 @@ public interface AsistenciaService {
 
     Asistencia actualizar(Integer id, Asistencia asistencia);
 
+    Asistencia checkIn(Integer empleadoId);
+
+    Asistencia checkOut(Integer empleadoId);
+
 }

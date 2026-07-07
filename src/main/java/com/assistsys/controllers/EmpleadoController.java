@@ -1,5 +1,7 @@
 package com.assistsys.controllers;
 
+import com.assistsys.dto.EmpleadoEstadoDTO;
+import com.assistsys.enums.EstadoAsistencia;
 import com.assistsys.models.Empleado;
 import com.assistsys.services.EmpleadoService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -21,10 +23,28 @@ public class EmpleadoController {
         return service.crear(empleado);
     }
 
-    @Operation(summary = "Lista todos los empleados activos")
+    @Operation(summary = "Lista todos los empleados")
     @GetMapping
     public List<Empleado> listar() {
         return service.listar();
+    }
+
+    @Operation(summary = "Lista todos los empleados activos con su estado del día")
+    @GetMapping("/activos")
+    public List<EmpleadoEstadoDTO> listarActivos() {
+        return service.listarEmpleadosConEstadoHoy();
+    }
+
+    @Operation(summary = "Lista empleados activos por área con su estado del día")
+    @GetMapping("/area/{area}")
+    public List<EmpleadoEstadoDTO> listarPorArea(@PathVariable String area) {
+        return service.listarEmpleadosConEstadoHoyPorArea(area);
+    }
+
+    @Operation(summary = "Lista empleados activos filtrados por estado del día")
+    @GetMapping("/estado/{estado}")
+    public List<EmpleadoEstadoDTO> listarPorEstado(@PathVariable EstadoAsistencia estado) {
+        return service.listarEmpleadosPorEstadoHoy(estado);
     }
 
     @Operation(summary = "Busca un empleado por ID")

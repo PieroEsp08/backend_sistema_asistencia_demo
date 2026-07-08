@@ -16,4 +16,14 @@ public interface JustificacionService {
 
     void eliminar(Integer id);
 
+    List<Justificacion> listarPorEmpleado(Integer empleadoId);
+
+    List<Justificacion> listarPendientes();
+
+    Justificacion aprobar(Integer id, Integer adminId);
+
+    Justificacion rechazar(Integer id, Integer adminId);
+
+
+
 }

@@ -34,7 +34,7 @@ public class JustificacionController {
         return service.buscarPorId(id);
     }
 
-    @Operation(summary = "Actualiza una justificación existente")
+    @Operation(summary = "Actualiza una justificación")
     @PutMapping("/{id}")
     public Justificacion actualizar(@PathVariable Integer id, @RequestBody Justificacion justificacion) {
         return service.actualizar(id, justificacion);
@@ -44,6 +44,30 @@ public class JustificacionController {
     @DeleteMapping("/{id}")
     public void eliminar(@PathVariable Integer id) {
         service.eliminar(id);
+    }
+
+    @Operation(summary = "Lista todas las justificaciones de un empleado")
+    @GetMapping("/empleado/{empleadoId}")
+    public List<Justificacion> listarPorEmpleado(@PathVariable Integer empleadoId) {
+        return service.listarPorEmpleado(empleadoId);
+    }
+
+    @Operation(summary = "Lista todas las justificaciones pendientes")
+    @GetMapping("/pendientes")
+    public List<Justificacion> listarPendientes() {
+        return service.listarPendientes();
+    }
+
+    @Operation(summary = "Aprueba una justificación")
+    @PatchMapping("/{id}/aprobar")
+    public Justificacion aprobar(@PathVariable Integer id, @RequestParam Integer adminId) {
+        return service.aprobar(id, adminId);
+    }
+
+    @Operation(summary = "Rechaza una justificación")
+    @PatchMapping("/{id}/rechazar")
+    public Justificacion rechazar(@PathVariable Integer id, @RequestParam Integer adminId) {
+        return service.rechazar(id, adminId);
     }
 
 }

@@ -19,8 +19,13 @@ public class UsuarioServiceImpl implements UsuarioService {
     }
 
     @Override
-    public List<Usuario> listar() {
+    public List<Usuario> listarTodos() {
         return repository.findAll();
+    }
+
+    @Override
+    public List<Usuario> listarActivos() {
+        return repository.findByActivoTrue();
     }
 
     @Override

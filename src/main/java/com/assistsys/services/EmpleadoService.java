@@ -10,7 +10,7 @@ public interface EmpleadoService {
 
     Empleado crear(Empleado empleado);
 
-    List<Empleado> listar();
+    List<Empleado> listarTodos();
 
     List<EmpleadoEstadoDTO> listarEmpleadosConEstadoHoy();
 

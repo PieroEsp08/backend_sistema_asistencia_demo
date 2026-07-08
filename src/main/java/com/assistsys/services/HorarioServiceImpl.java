@@ -19,8 +19,13 @@ public class HorarioServiceImpl implements HorarioService {
     }
 
     @Override
-    public List<Horario> listar() {
+    public List<Horario> listarTodos() {
         return repository.findAll();
+    }
+
+    @Override
+    public List<Horario> listarActivos() {
+        return repository.findByActivoTrue();
     }
 
     @Override

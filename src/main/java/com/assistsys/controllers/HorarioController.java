@@ -24,8 +24,14 @@ public class HorarioController {
 
     @Operation(summary = "Lista todos los horarios")
     @GetMapping
-    public List<Horario> listar() {
-        return service.listar();
+    public List<Horario> listarTodos() {
+        return service.listarTodos();
+    }
+
+    @Operation(summary = "Lista todos los horarios activos")
+    @GetMapping("/activos")
+    public List<Horario> listarActivos() {
+        return service.listarActivos();
     }
 
     @Operation(summary = "Busca un horario por ID")

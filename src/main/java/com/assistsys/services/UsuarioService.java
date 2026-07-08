@@ -8,7 +8,9 @@ public interface UsuarioService {
 
     Usuario crear(Usuario usuario);
 
-    List<Usuario> listar();
+    List<Usuario> listarTodos();
+
+    List<Usuario> listarActivos();
 
     Usuario buscarPorId(Integer id);
 

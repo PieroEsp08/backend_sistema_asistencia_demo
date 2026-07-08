@@ -25,8 +25,8 @@ public class EmpleadoController {
 
     @Operation(summary = "Lista todos los empleados")
     @GetMapping
-    public List<Empleado> listar() {
-        return service.listar();
+    public List<Empleado> listarTodos() {
+        return service.listarTodos();
     }
 
     @Operation(summary = "Lista todos los empleados activos con su estado del día")
@@ -53,7 +53,7 @@ public class EmpleadoController {
         return service.buscarPorId(id);
     }
 
-    @Operation(summary = "Actualiza un empleado")
+    @Operation(summary = "Actualiza un empleado existente")
     @PutMapping("/{id}")
     public Empleado actualizar(@PathVariable Integer id, @RequestBody Empleado empleado) {
         return service.actualizar(id, empleado);

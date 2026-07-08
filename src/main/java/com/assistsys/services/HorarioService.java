@@ -8,7 +8,9 @@ public interface HorarioService {
 
     Horario crear(Horario horario);
 
-    List<Horario> listar();
+    List<Horario> listarTodos();
+
+    List<Horario> listarActivos();
 
     Horario buscarPorId(Integer id);
 

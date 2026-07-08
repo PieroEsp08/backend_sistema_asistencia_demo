@@ -28,7 +28,7 @@ public class EmpleadoServiceImpl implements EmpleadoService {
     }
 
     @Override
-    public List<Empleado> listar() {
+    public List<Empleado> listarTodos() {
         return repository.findAll();
     }
 

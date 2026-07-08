@@ -24,8 +24,14 @@ public class UsuarioController {
 
     @Operation(summary = "Lista todos los usuarios")
     @GetMapping
-    public List<Usuario> listar() {
-        return service.listar();
+    public List<Usuario> listarTodos() {
+        return service.listarTodos();
+    }
+
+    @Operation(summary = "Lista todos los usuarios activos")
+    @GetMapping("/activos")
+    public List<Usuario> listarActivos() {
+        return service.listarActivos();
     }
 
     @Operation(summary = "Busca un usuario por ID")

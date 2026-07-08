@@ -53,7 +53,7 @@ public class EmpleadoController {
         return service.buscarPorId(id);
     }
 
-    @Operation(summary = "Actualiza un empleado existente")
+    @Operation(summary = "Actualiza un empleado")
     @PutMapping("/{id}")
     public Empleado actualizar(@PathVariable Integer id, @RequestBody Empleado empleado) {
         return service.actualizar(id, empleado);

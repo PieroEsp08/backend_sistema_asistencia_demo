@@ -67,4 +67,22 @@ public interface AsistenciaRepository extends JpaRepository<Asistencia, Integer>
             @Param("finMes") LocalDate finMes
     );
 
+    // Trae todas las asistencias de un empleado en un rango de fechas (usado en reportes)
+    @Query("SELECT a FROM Asistencia a " +
+            "WHERE a.empleado.id = :empleadoId " +
+            "AND a.fecha BETWEEN :inicio AND :fin")
+    List<Asistencia> findByEmpleadoIdAndFechaBetween(
+            @Param("empleadoId") Integer empleadoId,
+            @Param("inicio") LocalDate inicio,
+            @Param("fin") LocalDate fin
+    );
+
+    // Trae todas las asistencias en un rango de fechas (usado en reportes generales)
+    @Query("SELECT a FROM Asistencia a " +
+            "WHERE a.fecha BETWEEN :inicio AND :fin")
+    List<Asistencia> findByFechaBetween(
+            @Param("inicio") LocalDate inicio,
+            @Param("fin") LocalDate fin
+    );
+
 }

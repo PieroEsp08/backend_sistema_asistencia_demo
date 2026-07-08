@@ -22,7 +22,7 @@ public class HorarioController {
         return service.crear(horario);
     }
 
-    @Operation(summary = "Lista todos los horarios activos")
+    @Operation(summary = "Lista todos los horarios")
     @GetMapping
     public List<Horario> listar() {
         return service.listar();
@@ -34,7 +34,7 @@ public class HorarioController {
         return service.buscarPorId(id);
     }
 
-    @Operation(summary = "Actualiza un horario existente")
+    @Operation(summary = "Actualiza un horario")
     @PutMapping("/{id}")
     public Horario actualizar(@PathVariable Integer id, @RequestBody Horario horario) {
         return service.actualizar(id, horario);

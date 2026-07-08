@@ -34,7 +34,7 @@ public class AsistenciaController {
         return service.buscarPorId(id);
     }
 
-    @Operation(summary = "Actualiza una asistencia existente")
+    @Operation(summary = "Actualiza una asistencia")
     @PutMapping("/{id}")
     public Asistencia actualizar(@PathVariable Integer id, @RequestBody Asistencia asistencia) {
         return service.actualizar(id, asistencia);

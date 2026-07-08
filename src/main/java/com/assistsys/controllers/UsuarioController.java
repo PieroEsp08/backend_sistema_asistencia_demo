@@ -34,7 +34,7 @@ public class UsuarioController {
         return service.buscarPorId(id);
     }
 
-    @Operation(summary = "Actualiza un usuario existente")
+    @Operation(summary = "Actualiza un usuario")
     @PutMapping("/{id}")
     public Usuario actualizar(@PathVariable Integer id, @RequestBody Usuario usuario) {
         return service.actualizar(id, usuario);
